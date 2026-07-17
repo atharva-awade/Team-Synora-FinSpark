@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root{ --ink:#0c1424; --slate:#48506a; --faint:#8b94a8; --line:#e4e8f0;
+    --blue:#2563eb; --teal:#0d9488; --amber:#d97706; --violet:#7c3aed; --green:#059669; }
+  *{margin:0;box-sizing:border-box;}
+  body{ width:1780px; height:520px; font-family:'Segoe UI',system-ui,sans-serif; color:var(--ink);
+    background:radial-gradient(700px 340px at 85% -20%, rgba(37,99,235,0.08), transparent 60%), #fff; padding:40px 48px; }
+  .mono{ font-family:'JetBrains Mono',ui-monospace,monospace; }
+  .eyebrow{ font-family:ui-monospace,monospace; font-size:12px; letter-spacing:3px; color:var(--blue); font-weight:700; }
+  h1{ font-size:32px; letter-spacing:-0.5px; margin:6px 0 4px; }
+  .sub{ color:var(--slate); font-size:15px; margin-bottom:26px; }
+  .flow{ display:flex; align-items:stretch; gap:0; }
+  .step{ flex:1; border:1px solid var(--line); border-top:4px solid var(--c); border-radius:14px; padding:16px 15px 14px; box-shadow:0 4px 14px rgba(20,40,80,0.05); }
+  .num{ width:30px;height:30px;border-radius:9px; display:grid;place-items:center; color:#fff; font-weight:800; font-size:15px; background:var(--c); }
+  .t{ font-size:16px; font-weight:800; margin-top:11px; }
+  .s{ font-family:ui-monospace,monospace; font-size:11.5px; color:var(--slate); margin-top:6px; line-height:1.5; min-height:64px; }
+  .chip{ display:inline-block; margin-top:6px; font-family:ui-monospace,monospace; font-size:11px; font-weight:700; padding:5px 10px; border-radius:8px; background:var(--cbg); color:var(--c); }
+  .arrow{ display:flex; align-items:center; padding:0 6px; color:#c2cad8; font-size:26px; }
+  .foot{ margin-top:24px; display:flex; align-items:center; gap:10px; }
+  .dwell{ font-family:ui-monospace,monospace; font-weight:800; font-size:15px; color:var(--green); background:rgba(5,150,105,0.10); padding:8px 16px; border-radius:10px; }
+  .footnote{ color:var(--faint); font-size:13px; }
+</style>
+</head>
+<body>
+  <div class="eyebrow">PRAHARI · GOVERNED RESPONSE</div>
+  <h1>One credential, five defeats — the 40-second kill chain</h1>
+  <div class="sub">A valid, compromised privileged credential runs the classic insider playbook. PRAHARI stops it at every step.</div>
+
+  <div class="flow">
+    <div class="step" style="--c:var(--blue);--cbg:rgba(37,99,235,0.10)">
+      <div class="num">1</div>
+      <div class="t">Intrusion</div>
+      <div class="s">‘finacle_dba’ presented from an unmanaged device in Rotterdam at 02:14 — nine hours after the owner left Mumbai.</div>
+      <div class="chip">impossible travel → trust ↓</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--teal);--cbg:rgba(13,148,136,0.10)">
+      <div class="num">2</div>
+      <div class="t">Biometric mismatch</div>
+      <div class="s">The intruder clears the OTP — but the live keystroke rhythm matches the enrolled profile only 28%.</div>
+      <div class="chip">step-up MFA + recording</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--amber);--cbg:rgba(217,119,6,0.12)">
+      <div class="num">3</div>
+      <div class="t">Deception tripwire</div>
+      <div class="s">A bulk read hits what looks like VIP accounts — a canary. Real staff never touch it.</div>
+      <div class="chip">session FROZEN mid-query</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--violet);--cbg:rgba(124,58,237,0.10)">
+      <div class="num">4</div>
+      <div class="t">Anti-forensics blocked</div>
+      <div class="s">The attacker edits the audit log to hide the login. The ML-DSA-65 signature fails; the chain breaks.</div>
+      <div class="chip">forgery rejected</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step" style="--c:var(--green);--cbg:rgba(5,150,105,0.10)">
+      <div class="num">5</div>
+      <div class="t">Contained &amp; explained</div>
+      <div class="s">Access revoked, credential rotated, blast radius mapped, and a CERT-In report auto-drafted in plain English.</div>
+      <div class="chip">true record preserved</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span class="dwell">Total attacker dwell time &lt; 40 seconds</span>
+    <span class="footnote">— the agent proposes, the trust engine disposes, the ledger remembers.</span>
+  </div>
+</body>
+</html>
