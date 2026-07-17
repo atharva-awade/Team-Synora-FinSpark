@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --canvas: #070c18; --panel: #0e1626; --panel2: #131d33;
+    --border: #223050; --fg: #e8eef9; --muted: #94a1bb; --faint: #64melon;
+    --faint: #6b7896;
+    --brand: #4f8cff; --brand2: #38bdf8; --brand3: #22d3ee;
+    --quantum: #a78bfa; --trusted: #10b981; --critical: #f43f5e; --accent: #fb923c;
+  }
+  * { margin: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { width: 1600px; height: 1000px; background:
+      radial-gradient(1100px 600px at 82% -10%, rgba(79,140,255,0.16), transparent 60%),
+      radial-gradient(900px 600px at 5% 10%, rgba(34,211,238,0.12), transparent 55%),
+      var(--canvas); color: var(--fg); padding: 40px 48px; }
+  .head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 22px; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .logo { width:40px; height:40px; border-radius:11px; background:linear-gradient(135deg,var(--brand2),var(--quantum)); display:grid; place-items:center; font-weight:800; color:#04203a; }
+  h1 { font-size: 26px; letter-spacing:-0.5px; }
+  .sub { color: var(--muted); font-size: 13px; margin-top:2px; }
+  .tag { font-family: ui-monospace, monospace; font-size: 11px; color: var(--quantum); border:1px solid rgba(167,139,250,0.35); background: rgba(167,139,250,0.1); padding:6px 12px; border-radius:999px; }
+  .layer { border:1px solid var(--border); border-radius:16px; background: rgba(19,29,51,0.5); padding:14px 16px; margin-bottom:14px; }
+  .layer-label { font-family: ui-monospace, monospace; font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:var(--faint); margin-bottom:10px; }
+  .row { display:flex; gap:12px; }
+  .card { flex:1; border:1px solid var(--border); border-radius:12px; background:var(--panel); padding:12px 14px; }
+  .card.core { background: linear-gradient(180deg, rgba(79,140,255,0.12), rgba(14,22,38,0.9)); border-color: rgba(79,140,255,0.4); }
+  .card.q { background: linear-gradient(180deg, rgba(167,139,250,0.12), rgba(14,22,38,0.9)); border-color: rgba(167,139,250,0.4); }
+  .card h3 { font-size: 14px; display:flex; align-items:center; gap:8px; }
+  .card p { font-size: 11.5px; color: var(--muted); margin-top:5px; line-height:1.45; }
+  .dot { width:9px; height:9px; border-radius:3px; display:inline-block; }
+  .flow { text-align:center; color: var(--faint); font-size: 18px; margin: 2px 0; }
+  .pill { font-family: ui-monospace, monospace; font-size:10px; padding:3px 8px; border-radius:6px; background: rgba(255,255,255,0.05); color: var(--muted); border:1px solid var(--border); }
+  .pillrow { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .core-grid { display:grid; grid-template-columns: repeat(5, 1fr); gap:12px; }
+  .foot { position:absolute; bottom:22px; left:48px; right:48px; display:flex; justify-content:space-between; color:var(--faint); font-size:11px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="brand">
+      <div class="logo">P</div>
+      <div>
+        <h1>PRAHARI — System Architecture</h1>
+        <div class="sub">Zero-Trust Insider-Threat &amp; Privileged-Access Guardian · Bank of Maharashtra</div>
+      </div>
+    </div>
+    <div class="tag">Quantum-Safe · ML-KEM-768 / ML-DSA-65</div>
+  </div>
+
+  <!-- Identities -->
+  <div class="layer">
+    <div class="layer-label">1 · Privileged identities &amp; sessions</div>
+    <div class="row">
+      <div class="card"><h3><span class="dot" style="background:var(--brand2)"></span>Employees / DBAs</h3><p>Core banking, SWIFT, HR admins</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Vendors / Contractors</h3><p>ATM switch, 3rd-party ops (JIT)</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--quantum)"></span>Domain / System Admins</h3><p>AD, HSM, infrastructure</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--critical)"></span>Service / Break-glass</h3><p>Automation &amp; emergency access</p></div>
+    </div>
+  </div>
+
+  <div class="flow">▼ telemetry (syslog · Kafka · SIEM · IdP · PAM · EDR connectors)</div>
+
+  <!-- Core -->
+  <div class="layer" style="border-color: rgba(79,140,255,0.35);">
+    <div class="layer-label">2 · PRAHARI intelligence core &nbsp;·&nbsp; continuous, real-time</div>
+    <div class="core-grid">
+      <div class="card core"><h3>Behavioural Biometrics</h3><p>Keystroke &amp; mouse dynamics — “is it still you?” continuous auth</p></div>
+      <div class="card core"><h3>Semantic Intent (AI)</h3><p>LLM reads what a session is actually doing + explains it</p></div>
+      <div class="card core"><h3>Deception Layer</h3><p>Honeytokens &amp; canary records — zero-false-positive tripwires</p></div>
+      <div class="card core"><h3>Threat Graph</h3><p>Collusion, lateral movement, separation-of-duties</p></div>
+      <div class="card core"><h3>Trust Engine</h3><p>Transparent, additive risk score → policy tier (0–100)</p></div>
+    </div>
+  </div>
+
+  <div class="flow">▼ risk-adaptive decision</div>
+
+  <!-- Response -->
+  <div class="layer">
+    <div class="layer-label">3 · Risk-based access control (automated response)</div>
+    <div class="row">
+      <div class="card"><h3><span class="dot" style="background:var(--trusted)"></span>Allow / Monitor</h3><p>Nominal trust — enhanced logging</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--accent)"></span>Step-up MFA</h3><p>Elevated — re-challenge identity</p></div>
+      <div class="card"><h3><span class="dot" style="background:#fb923c"></span>Throttle + Record</h3><p>High — session recording</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--critical)"></span>Freeze / Revoke</h3><p>Critical — instant containment</p></div>
+    </div>
+  </div>
+
+  <div class="flow">▼ every action &amp; decision, cryptographically notarised</div>
+
+  <!-- Quantum-safe -->
+  <div class="layer" style="border-color: rgba(167,139,250,0.35);">
+    <div class="layer-label">4 · Quantum-safe trust anchor &nbsp;·&nbsp; NIST FIPS 203 / 204</div>
+    <div class="row">
+      <div class="card q"><h3>PQC Credential Vault</h3><p>Privileged secrets sealed with ML-KEM-768 — defeats harvest-now-decrypt-later</p><div class="pillrow"><span class="pill">ML-KEM-768</span><span class="pill">FIPS 203</span></div></div>
+      <div class="card q"><h3>Immutable Audit Ledger</h3><p>SHA3-256 hash chain, each entry ML-DSA-65 signed — admins can’t rewrite history</p><div class="pillrow"><span class="pill">ML-DSA-65</span><span class="pill">SHA3-256</span><span class="pill">tamper-evident</span></div></div>
+      <div class="card q"><h3>Explainable Output</h3><p>SOC console, plain-English narratives &amp; auto-drafted CERT-In / RBI reports</p><div class="pillrow"><span class="pill">2h / 6h / 21d</span><span class="pill">forensic replay</span></div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Deploys alongside existing PAM / SIEM — no rip-and-replace</span>
+    <span>PRAHARI · FinSpark'26</span>
+  </div>
+</body>
+</html>
